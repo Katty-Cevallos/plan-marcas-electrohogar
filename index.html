@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan Marcas Electrohogar</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: ficha técnica de electrodoméstico. Hero con etiqueta de eficiencia energética como índice; pilares A–D a lo largo de la página. */
+:root{
+  --bg:#F2F5F7; --surface:#FCFDFD; --ink:#0D1F33; --muted:#4D5F75; --line:#D3DCE5;
+  --accent:#1F4FE0; --accent-ink:#FCFDFD;
+  --pA:#3DAE5B; --pB:#9CC43B; --pC:#E9C623; --pD:#F29A1F; --on-p:#0D1F33;
+  --f-display:'Archivo','Arial Narrow',Arial,sans-serif;
+  --f-body:'IBM Plex Sans',Arial,sans-serif;
+  --f-mono:'IBM Plex Mono','Courier New',monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0B1622; --surface:#112030; --ink:#E7EDF3; --muted:#9DAEC0; --line:#24384C;
+  --accent:#7C9DFF; --accent-ink:#0B1622; color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --bg:#0B1622; --surface:#112030; --ink:#E7EDF3; --muted:#9DAEC0; --line:#24384C;
+  --accent:#7C9DFF; --accent-ink:#0B1622; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.55;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5.4vw,4.3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,3.4vw,2.6rem);font-weight:800;letter-spacing:-.01em}
+h3{font-size:1.2rem;font-weight:700}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--muted)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* nav */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:14px}
+.brand{font-family:var(--f-display);font-weight:800;font-size:1.05rem;text-decoration:none;color:var(--ink)}
+.top nav{display:flex;gap:20px;flex-wrap:wrap}
+.top nav a{color:var(--muted);text-decoration:none;font-size:.95rem}
+.top nav a:hover{color:var(--ink)}
+@media (max-width:760px){.top nav{display:none}}
+
+/* hero */
+.hero{padding-block:64px 72px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:22px;min-width:0}
+.lead{font-size:1.18rem;color:var(--muted);max-width:56ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:13px 22px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{color:var(--accent)}
+.cats{display:flex;gap:8px;flex-wrap:wrap}
+.cats span{border:1px solid var(--line);border-radius:4px;padding:4px 10px;font-size:.88rem;color:var(--muted)}
+
+/* energy label */
+.label{background:var(--surface);border:2px solid var(--ink);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:14px;min-width:0}
+.label-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid var(--ink);padding-bottom:12px}
+.label-head .yr{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--on-p);font-weight:600;padding:10px 26px 10px 14px;clip-path:polygon(0 0,calc(100% - 18px) 0,100% 50%,calc(100% - 18px) 100%,0 100%);transition:transform .2s}
+.bar:hover{transform:translateX(6px)}
+.bar b{font-family:var(--f-display);font-size:1.35rem;width:1.2em}
+.bar.a{background:var(--pA);width:62%}.bar.b{background:var(--pB);width:72%}.bar.c{background:var(--pC);width:84%}.bar.d{background:var(--pD);width:96%}
+.label-foot{border-top:1px solid var(--line);padding-top:12px;font-size:.88rem}
+@media (max-width:880px){.hero .wrap{grid-template-columns:1fr}.bar{width:100%!important}}
+
+/* sections */
+section.block{padding-block:72px;border-top:1px solid var(--line)}
+.sec-head{display:grid;grid-template-columns:1fr 1.3fr;gap:40px;align-items:end;margin-bottom:40px}
+.sec-head p{color:var(--muted);max-width:60ch}
+@media (max-width:760px){.sec-head{grid-template-columns:1fr;gap:16px}}
+.tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:12px}
+.chip{display:inline-block;width:14px;height:14px;border-radius:3px}
+.chip.a{background:var(--pA)}.chip.b{background:var(--pB)}.chip.c{background:var(--pC)}.chip.d{background:var(--pD)}
+
+/* objetivos */
+.goals{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+.goal{padding:24px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:10px;min-width:0}
+.goal:first-child{border-left:none}
+.goal .k{font-family:var(--f-display);font-weight:800;font-size:2rem;color:var(--accent);font-variant-numeric:tabular-nums}
+@media (max-width:880px){.goals{grid-template-columns:1fr 1fr}.goal:nth-child(3){border-left:none}.goal:nth-child(n+3){border-top:1px solid var(--line)}}
+@media (max-width:480px){.goals{grid-template-columns:1fr}.goal{border-left:none}.goal+.goal{border-top:1px solid var(--line)}}
+
+/* activities */
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.act{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:22px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.act p{color:var(--muted);font-size:.97rem}
+.act dl{margin:6px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:.9rem;border-top:1px dashed var(--line);padding-top:10px}
+.act dt{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:2px}
+.act dd{margin:0}
+
+/* incentives split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media (max-width:880px){.split{grid-template-columns:1fr}}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:28px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.panel ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.panel li{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:14px 0;border-top:1px solid var(--line)}
+.panel li strong{font-weight:600}
+.panel li span.muted{grid-column:1/-1;font-size:.95rem}
+.panel li em{font-style:normal;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);align-self:center}
+
+/* calendar */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font:inherit;font-size:.92rem;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.month{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:18px;display:flex;flex-direction:column;gap:10px;transition:opacity .2s}
+.month.dim{opacity:.4}
+.month .m-top{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.month h3{font-size:1.05rem}
+.month.peak{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.peak-badge{font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;background:var(--accent);color:var(--accent-ink);padding:2px 8px;border-radius:3px}
+.month ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.month li{display:grid;grid-template-columns:14px 1fr;gap:10px;font-size:.93rem;align-items:start}
+.month li .chip{margin-top:4px}
+.month li small{display:block;font-family:var(--f-mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.month li[hidden]{display:none}
+
+/* table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:720px;font-size:.95rem}
+th,td{text-align:left;padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:none}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.note{margin-top:14px;font-size:.9rem;color:var(--muted)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;counter-reset:s}
+.step{border-top:3px solid var(--ink);padding-top:16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.step .n{font-family:var(--f-display);font-weight:800;font-size:1.6rem;color:var(--accent)}
+.step p{color:var(--muted);font-size:.95rem}
+@media (max-width:980px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+
+footer{border-top:1px solid var(--line);padding-block:32px;color:var(--muted);font-size:.9rem}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio">Plan Marcas Electrohogar</a>
+    <nav aria-label="Secciones">
+      <a href="#objetivos">Objetivos</a>
+      <a href="#digital">Digital</a>
+      <a href="#activaciones">Activaciones</a>
+      <a href="#incentivos">Incentivos</a>
+      <a href="#calendario">Calendario</a>
+      <a href="#inversion">Inversión</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <p class="mono muted">Plan de actividades con marcas · 2027</p>
+        <h1>Más ventas de electrodomésticos, trabajando junto a cada marca</h1>
+        <p class="lead">Un plan anual en cuatro frentes: marketing digital, activaciones en tienda, incentivos para asesores y beneficios para clientes. Cada actividad se financia en conjunto con la marca y se mide con sell-out real.</p>
+        <div class="cta">
+          <a class="btn primary" href="#calendario">Ver calendario</a>
+          <a class="btn ghost" href="#inversion">Modelo de inversión</a>
+        </div>
+        <div class="cats" aria-label="Categorías incluidas">
+          <span>Línea blanca</span><span>TV y audio</span><span>Pequeños electrodomésticos</span><span>Climatización</span>
+        </div>
+      </div>
+      <aside class="label" aria-label="Índice del plan por pilares">
+        <div class="label-head">
+          <div><p class="mono">Ficha del plan</p><p class="muted" style="font-size:.9rem">4 pilares · 12 meses</p></div>
+          <span class="yr">2027</span>
+        </div>
+        <div class="bars">
+          <a class="bar a" href="#digital"><b>A</b>Marketing digital</a>
+          <a class="bar b" href="#activaciones"><b>B</b>Activaciones en tienda</a>
+          <a class="bar c" href="#incentivos"><b>C</b>Incentivos para asesores</a>
+          <a class="bar d" href="#clientes"><b>D</b>Beneficios para clientes</a>
+        </div>
+        <p class="label-foot muted">Formato inspirado en la etiqueta de eficiencia energética. Las letras identifican cada pilar, no lo califican.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="block" id="objetivos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Objetivos del plan</h2>
+        <p>Cuatro metas compartidas con las marcas. Las cifras se fijan por categoría al firmar el acuerdo con cada una.</p>
+      </div>
+      <div class="goals">
+        <div class="goal"><span class="k">[__%]</span><h3>Sell-out</h3><p class="muted">Crecimiento de unidades vendidas por marca frente al año anterior.</p></div>
+        <div class="goal"><span class="k">[__]</span><h3>Leads digitales</h3><p class="muted">Contactos por WhatsApp, formularios y tienda en línea cada mes.</p></div>
+        <div class="goal"><span class="k">[__%]</span><h3>Tráfico a tienda</h3><p class="muted">Visitas adicionales durante semanas de marca y demostraciones.</p></div>
+        <div class="goal"><span class="k">[__ días]</span><h3>Rotación</h3><p class="muted">Menos días de inventario en modelos de temporada y salida de línea.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="digital">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="tag mono"><span class="chip a"></span>Pilar A</p><h2>Marketing digital</h2></div>
+        <p>Campañas cofinanciadas con cada marca, dirigidas a quien ya está comparando modelos y precios. Todo enlaza a WhatsApp o a la tienda en línea para medir la venta.</p>
+      </div>
+      <div class="acts">
+        <article class="act"><h3>Campañas en Meta y TikTok</h3><p>Anuncios con video corto del producto en uso, segmentados por ciudad y por interés en hogar.</p><dl><dt>Formato</dt><dd>Reels, carrusel de catálogo</dd><dt>KPI</dt><dd>Costo por lead, ventas atribuidas</dd></dl></article>
+        <article class="act"><h3>Google Search y Shopping</h3><p>Captar búsquedas con intención de compra, como “refrigeradora inverter precio”.</p><dl><dt>Formato</dt><dd>Search, Performance Max</dd><dt>KPI</dt><dd>Retorno sobre inversión publicitaria</dd></dl></article>
+        <article class="act"><h3>WhatsApp Business</h3><p>Catálogo por marca, respuestas rápidas y seguimiento del asesor hasta el cierre.</p><dl><dt>Formato</dt><dd>Catálogo, mensajes masivos</dd><dt>KPI</dt><dd>Tasa de cierre por chat</dd></dl></article>
+        <article class="act"><h3>Creadores de contenido</h3><p>Recetas con freidora de aire, rutinas de lavado o montaje de cine en casa, con código de descuento propio.</p><dl><dt>Formato</dt><dd>Reseñas, recetas, unboxing</dd><dt>KPI</dt><dd>Uso del código, alcance</dd></dl></article>
+        <article class="act"><h3>Live shopping</h3><p>Transmisión en vivo con el especialista de la marca y precios válidos solo durante el live.</p><dl><dt>Formato</dt><dd>Instagram, Facebook, TikTok Live</dd><dt>KPI</dt><dd>Ventas durante el live</dd></dl></article>
+        <article class="act"><h3>Email y SMS a clientes</h3><p>Reactivar a la base de clientes con renovación de equipos, accesorios y garantía extendida.</p><dl><dt>Formato</dt><dd>Boletín, SMS con cupón</dd><dt>KPI</dt><dd>Apertura, canje de cupón</dd></dl></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="activaciones">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="tag mono"><span class="chip b"></span>Pilar B</p><h2>Activaciones en tienda</h2></div>
+        <p>Experiencias que llevan al cliente a tocar, probar y comparar. La marca aporta producto demo, promotores y material POP; la tienda aporta espacio y tráfico.</p>
+      </div>
+      <div class="acts">
+        <article class="act"><h3>Cocina en vivo</h3><p>Demostraciones de cocinas de inducción, hornos y freidoras de aire con degustación.</p><dl><dt>Frecuencia</dt><dd>Fines de semana de temporada</dd><dt>KPI</dt><dd>Ventas del día por demo</dd></dl></article>
+        <article class="act"><h3>Semana de la marca</h3><p>Una marca toma la tienda durante siete días con exhibición destacada, precios especiales y promotor.</p><dl><dt>Frecuencia</dt><dd>Una marca por mes</dd><dt>KPI</dt><dd>Sell-out frente a semana normal</dd></dl></article>
+        <article class="act"><h3>Plan canje</h3><p>El cliente entrega su electrodoméstico antiguo y recibe un descuento en uno nuevo y más eficiente.</p><dl><dt>Frecuencia</dt><dd>Julio y septiembre</dd><dt>KPI</dt><dd>Unidades canjeadas</dd></dl></article>
+        <article class="act"><h3>Stands en centros comerciales</h3><p>Exhibición itinerante con asesor, registro de datos y cupón para compra en tienda.</p><dl><dt>Frecuencia</dt><dd>Feriados y fechas pico</dd><dt>KPI</dt><dd>Registros, cupones canjeados</dd></dl></article>
+        <article class="act"><h3>Exhibición y POP</h3><p>Islas por categoría, cabeceras de góndola y fichas comparativas con consumo energético.</p><dl><dt>Frecuencia</dt><dd>Permanente, cambio trimestral</dd><dt>KPI</dt><dd>Cumplimiento en auditoría</dd></dl></article>
+        <article class="act"><h3>Noche de clientes</h3><p>Evento con invitación para clientes frecuentes, con preventa y regalos de la marca.</p><dl><dt>Frecuencia</dt><dd>Previo a Black Friday y Navidad</dd><dt>KPI</dt><dd>Asistencia, ticket promedio</dd></dl></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="incentivos">
+    <div class="wrap">
+      <div class="sec-head">
+        <div><p class="tag mono"><span class="chip c"></span>Pilares C y D</p><h2>Incentivos para asesores y clientes</h2></div>
+        <p>El asesor es quien recomienda la marca en el piso de venta; el cliente decide por el beneficio que recibe. Los dos programas se activan juntos en las fechas pico.</p>
+      </div>
+      <div class="split">
+        <div class="panel">
+          <p class="tag mono" style="margin:0"><span class="chip c"></span>C · Asesores comerciales</p>
+          <ul>
+            <li><strong>Bono por unidad vendida</strong><em>Por marca</em><span class="muted">Monto fijo por cada modelo foco, pagado cada mes. [$__ por unidad]</span></li>
+            <li><strong>Concurso mensual de ventas</strong><em>Ranking</em><span class="muted">Premios para los tres mejores asesores por tienda y a nivel nacional.</span></li>
+            <li><strong>Certificación de marca</strong><em>Capacitación</em><span class="muted">Cursos del fabricante sobre tecnología y argumentos de venta, con insignia visible en tienda.</span></li>
+            <li><strong>Viaje o premio anual</strong><em>Top vendedores</em><span class="muted">Reconocimiento para quienes superen la meta anual por categoría.</span></li>
+            <li><strong>Cliente incógnito</strong><em>Calidad</em><span class="muted">Visitas evaluadas con premio al asesor que mejor presenta la marca.</span></li>
+          </ul>
+        </div>
+        <div class="panel" id="clientes">
+          <p class="tag mono" style="margin:0"><span class="chip d"></span>D · Clientes</p>
+          <ul>
+            <li><strong>Cuotas sin intereses</strong><em>Financiamiento</em><span class="muted">Convenios con bancos y tarjetas en fechas pico. [__ meses]</span></li>
+            <li><strong>Regalo con compra</strong><em>Aporte de marca</em><span class="muted">Pequeño electrodoméstico o accesorio al comprar línea blanca o TV.</span></li>
+            <li><strong>Garantía extendida</strong><em>Valor agregado</em><span class="muted">Año adicional de garantía sin costo en modelos seleccionados.</span></li>
+            <li><strong>Instalación y entrega gratis</strong><em>Servicio</em><span class="muted">Para cocinas, lavadoras, aires acondicionados y TV de gran formato.</span></li>
+            <li><strong>Sorteos y programa de referidos</strong><em>Fidelización</em><span class="muted">Cada compra participa; quien refiere a un amigo recibe un cupón.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="calendario">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Calendario 2027</h2>
+        <p>Las actividades siguen las fechas de mayor venta en Ecuador. El Día de la Madre y el Black Friday concentran la inversión. Filtra por pilar para ver cada frente.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Filtrar por pilar">
+        <button type="button" id="f-all" data-f="all" aria-pressed="true">Todos</button>
+        <button type="button" id="f-a" data-f="a" aria-pressed="false"><span class="chip a"></span>A · Digital</button>
+        <button type="button" id="f-b" data-f="b" aria-pressed="false"><span class="chip b"></span>B · Activaciones</button>
+        <button type="button" id="f-c" data-f="c" aria-pressed="false"><span class="chip c"></span>C · Asesores</button>
+        <button type="button" id="f-d" data-f="d" aria-pressed="false"><span class="chip d"></span>D · Clientes</button>
+      </div>
+      <div class="months" id="months"></div>
+    </div>
+  </section>
+
+  <section class="block" id="inversion">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Modelo de inversión con marcas</h2>
+        <p>Cada pilar se financia con fondos cooperativos. Los porcentajes y montos se completan al negociar con cada marca.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>Pilar</th><th>Actividades clave</th><th>Aporte marca</th><th>Aporte tienda</th><th>Presupuesto anual</th><th>KPI principal</th></tr></thead>
+          <tbody>
+            <tr><td><span class="chip a"></span> A · Digital</td><td>Pauta en Meta, Google y TikTok; creadores; live shopping</td><td class="num">[__%]</td><td class="num">[__%]</td><td class="num">[$__]</td><td>Ventas atribuidas</td></tr>
+            <tr><td><span class="chip b"></span> B · Activaciones</td><td>Demos, semanas de marca, stands, POP</td><td class="num">[__%]</td><td class="num">[__%]</td><td class="num">[$__]</td><td>Sell-out del periodo</td></tr>
+            <tr><td><span class="chip c"></span> C · Asesores</td><td>Bonos por unidad, concursos, certificaciones</td><td class="num">[__%]</td><td class="num">[__%]</td><td class="num">[$__]</td><td>Unidades por asesor</td></tr>
+            <tr><td><span class="chip d"></span> D · Clientes</td><td>Cuotas, regalos, garantía, instalación</td><td class="num">[__%]</td><td class="num">[__%]</td><td class="num">[$__]</td><td>Conversión y ticket promedio</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Los valores entre corchetes están pendientes de definir.</p>
+    </div>
+  </section>
+
+  <section class="block" id="pasos">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Próximos pasos</h2>
+        <p>Orden sugerido para tener el plan en marcha antes de enero.</p>
+      </div>
+      <div class="steps">
+        <div class="step"><span class="n">1</span><h3>Presentar a marcas</h3><p>Compartir este plan con cada marca y acordar categorías foco.</p></div>
+        <div class="step"><span class="n">2</span><h3>Firmar fondos</h3><p>Cerrar aportes cooperativos y metas de sell-out por marca.</p></div>
+        <div class="step"><span class="n">3</span><h3>Producir piezas</h3><p>Creatividades digitales, material POP y guiones de demostración.</p></div>
+        <div class="step"><span class="n">4</span><h3>Lanzar incentivos</h3><p>Comunicar bases del concurso y bonos al equipo de asesores.</p></div>
+        <div class="step"><span class="n">5</span><h3>Medir cada mes</h3><p>Reporte de sell-out, leads y canjes por marca y por pilar.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">Plan de actividades con marcas de electrodomésticos · Propuesta 2027</div></footer>
+
+<script>
+const P={a:'Digital',b:'Activaciones',c:'Asesores',d:'Clientes'};
+const CAL=[
+ {m:'Enero',t:'Liquidación post-Navidad',x:[['d','Descuentos por cambio de modelo'],['c','Arranque del concurso anual de ventas']]},
+ {m:'Febrero',t:'San Valentín y Carnaval',x:[['a','Campaña de pequeños electrodomésticos para regalo'],['b','Demos de cafeteras y freidoras de aire']]},
+ {m:'Marzo',t:'Mes de la línea blanca',x:[['a','Google Shopping para refrigeradoras y lavadoras'],['c','Certificación de marca para asesores']]},
+ {m:'Abril',t:'Regreso a clases Costa',x:[['b','Semana de la marca'],['d','Cuotas sin intereses con bancos']]},
+ {m:'Mayo',t:'Día de la Madre',peak:true,x:[['a','Campaña 360 con creadores de contenido'],['b','Cocina en vivo en tiendas principales'],['c','Bono doble por unidad en modelos foco'],['d','Regalo con compra y sorteo']]},
+ {m:'Junio',t:'Día del Padre',x:[['a','Live shopping de TV y audio'],['d','Garantía extendida sin costo']]},
+ {m:'Julio',t:'Mitad de año',x:[['b','Stands en centros comerciales'],['d','Plan canje de equipos antiguos']]},
+ {m:'Agosto',t:'Mes del hogar',x:[['a','Email de reactivación a la base de clientes'],['c','Cliente incógnito con premio']]},
+ {m:'Septiembre',t:'Regreso a clases Sierra',x:[['b','Plan canje y exhibición de cocinas'],['d','Combos de cocina y refrigeración']]},
+ {m:'Octubre',t:'Preparación Black Friday',x:[['a','Pre-registro y captación de leads'],['c','Capacitación y metas por tienda']]},
+ {m:'Noviembre',t:'Black Friday y Cyber Monday',peak:true,x:[['a','Campaña intensiva en tienda en línea'],['b','Noche de clientes con preventa'],['c','Ranking especial con premios'],['d','Cuotas sin intereses y cashback']]},
+ {m:'Diciembre',t:'Navidad',x:[['b','Demostraciones en tienda'],['d','Regalo con compra'],['c','Premiación anual de asesores']]}
+];
+const box=document.getElementById('months');
+box.innerHTML=CAL.map(c=>`<article class="month${c.peak?' peak':''}"><div class="m-top"><p class="mono muted">${c.m}</p>${c.peak?'<span class="peak-badge">Fecha pico</span>':''}</div><h3>${c.t}</h3><ul>${c.x.map(([p,s])=>`<li data-p="${p}"><span class="chip ${p}"></span><span><small>${p.toUpperCase()} · ${P[p]}</small>${s}</span></li>`).join('')}</ul></article>`).join('');
+const btns=[...document.querySelectorAll('.filters button')];
+function applyFilter(f){
+  btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.f===f)));
+  box.querySelectorAll('.month').forEach(mo=>{
+    let n=0;
+    mo.querySelectorAll('li').forEach(li=>{const show=f==='all'||li.dataset.p===f;li.hidden=!show;if(show)n++;});
+    mo.classList.toggle('dim',n===0);
+  });
+  try{localStorage.setItem('planFiltro',f)}catch(e){}
+}
+btns.forEach(b=>b.addEventListener('click',()=>applyFilter(b.dataset.f)));
+let saved='all';try{saved=localStorage.getItem('planFiltro')||'all'}catch(e){}
+applyFilter(P[saved]||saved==='all'?saved:'all');
+</script>
+
+</body>
+</html>
